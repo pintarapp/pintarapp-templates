@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baris Kode — Kelas Web &amp; Source Code bareng Arka Pradana</title>
+<meta name="description" content="Halaman contoh template Baris Kode: kelas membuat website dari nol, source code siap pakai, dan peta belajar gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12101f; --card:#1d1930; --card-2:#241e3a; --line:#37304f;
+  --text:#f4f0fa; --muted:#ada3c7; --amber:#ffb454; --amber-soft:rgba(255,180,84,.13);
+  --teal:#2dd4bf; --violet:#a78bfa; --coral:#ff7a59; --lilac:#cdbffc;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);color:var(--text);background:var(--bg);
+  background-image:
+    radial-gradient(560px 380px at 12% -60px,rgba(167,139,250,.18),transparent 65%),
+    radial-gradient(560px 380px at 88% -40px,rgba(255,180,84,.15),transparent 65%),
+    radial-gradient(700px 500px at 50% 115%,rgba(255,122,89,.11),transparent 65%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:430px;margin:0 auto;padding:34px 18px 44px}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-bottom:10px;overflow-wrap:anywhere}
+.eyebrow .prompt{color:var(--amber);font-weight:700}
+.eyebrow .cmd{color:var(--lilac)}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.01em;font-weight:700}
+section{margin-top:46px}
+section:first-of-type{margin-top:0}
+
+/* ---------- profil ---------- */
+.profile{text-align:center}
+.avatar-ring{
+  position:relative;width:118px;height:118px;margin:0 auto 18px;border-radius:50%;
+  display:grid;place-items:center;
+}
+.avatar-ring::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--amber),var(--teal),var(--violet),var(--coral),var(--amber));
+  animation:spin 9s linear infinite;
+}
+.avatar-ring::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar{
+  position:relative;z-index:1;width:102px;height:102px;border-radius:50%;
+  background:linear-gradient(145deg,#2e2350,#17132a);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border:1px solid var(--line);
+}
+.avatar .initials{font-size:34px;font-weight:700;letter-spacing:.02em;line-height:1}
+.avatar .initials em{font-style:normal;color:var(--amber)}
+.avatar .tag{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+h1{font-size:31px;line-height:1.12;letter-spacing:-.015em;font-weight:700}
+.role{font-family:var(--mono);font-size:14.5px;color:var(--teal);margin-top:7px}
+.role .punct{color:var(--muted)}
+.status{
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+  font-family:var(--mono);font-size:12.5px;color:var(--amber);
+  background:var(--amber-soft);border:1px solid rgba(255,180,84,.4);
+  padding:7px 14px;border-radius:999px;
+}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,180,84,.45)}50%{opacity:.65;box-shadow:0 0 0 6px rgba(255,180,84,0)}}
+
+/* ---------- jendela terminal / editor ---------- */
+.window{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;text-align:left;box-shadow:0 24px 50px rgba(0,0,0,.42);
+}
+.window-bar{
+  display:flex;align-items:center;gap:8px;padding:11px 14px;
+  background:var(--card-2);border-bottom:1px solid var(--line);
+}
+.window-bar .lights{display:flex;gap:7px;flex:0 0 auto}
+.window-bar .lights i{width:11px;height:11px;border-radius:50%;display:block}
+.window-bar .lights i:nth-child(1){background:#ff7a59}
+.window-bar .lights i:nth-child(2){background:#ffb454}
+.window-bar .lights i:nth-child(3){background:#2dd4bf}
+.window-bar .title{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term{margin-top:24px}
+.term-body{padding:18px 18px 20px;font-family:var(--mono);font-size:13.5px;line-height:1.75;overflow-x:auto}
+.term-body .line{display:block;white-space:pre}
+.term-body .prompt{color:var(--amber);font-weight:700}
+.term-body .path{color:var(--teal)}
+.term-body .out{color:var(--text)}
+.term-body .dim{color:var(--muted)}
+.term-body .key{color:var(--lilac)}
+.term-body .str{color:var(--coral)}
+.term-body .num{color:var(--violet)}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--amber);vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.example-note{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:12px;text-align:center}
+
+/* ---------- sosial ---------- */
+.socials{display:flex;justify-content:center;gap:12px;margin-top:24px}
+.socials a{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--line);color:var(--text);
+  transition:transform .18s ease,border-color .18s ease,color .18s ease;
+}
+.socials a:hover,.socials a:focus-visible{transform:translateY(-3px);border-color:var(--amber);color:var(--amber)}
+.socials svg{width:21px;height:21px;fill:currentColor}
+
+/* ---------- kontribusi ---------- */
+.contrib{margin-top:22px;padding:16px 18px 14px}
+.contrib-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.contrib-head b{font-size:14.5px;font-weight:600}
+.contrib-head span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.contrib-grid{display:grid;grid-template-columns:repeat(26,1fr);gap:3px}
+.contrib-grid i{aspect-ratio:1;border-radius:2.5px;background:#292140;display:block}
+.contrib-grid i.l1{background:#43306e}.contrib-grid i.l2{background:#7c5cbf}
+.contrib-grid i.l3{background:#1fae97}.contrib-grid i.l4{background:#ffb454}
+.contrib-legend{display:flex;align-items:center;gap:5px;justify-content:flex-end;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.contrib-legend i{width:10px;height:10px;border-radius:2.5px;display:block}
+
+/* ---------- kartu command ---------- */
+.cmd-list{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.cmd-card{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:17px 18px;color:var(--text);font-family:inherit;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  animation:rise .55s ease both;
+}
+.cmd-card:nth-child(2){animation-delay:.07s}.cmd-card:nth-child(3){animation-delay:.14s}.cmd-card:nth-child(4){animation-delay:.21s}
+@keyframes rise{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.cmd-card:hover,.cmd-card:focus-visible{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.cmd-card .body{flex:1 1 auto;min-width:0}
+.cmd-card .run{font-family:var(--mono);font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.cmd-card .run .dollar{color:var(--amber);margin-right:7px}
+.cmd-card .desc{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.55}
+.cmd-card .desc .price{color:var(--text);font-weight:700}
+.cmd-card .enter{
+  flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:var(--card-2);border:1px solid var(--line);color:var(--muted);
+}
+.cmd-card .enter svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cmd-card.hot{border-color:rgba(255,180,84,.55);background:linear-gradient(120deg,rgba(255,180,84,.12),var(--card) 55%)}
+.cmd-card.hot .enter{color:var(--amber);border-color:rgba(255,180,84,.5)}
+.cmd-card.teal:hover{border-color:rgba(45,212,191,.6)}
+.cmd-card.violet:hover{border-color:rgba(167,139,250,.6)}
+.cmd-card.coral:hover{border-color:rgba(255,122,89,.65)}
+.badge{
+  display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;vertical-align:2px;margin-left:8px;
+}
+.badge.hot{background:var(--amber);color:#2b1a02}
+.badge.free{background:var(--coral);color:#2e0f08}
+
+/* ---------- kurikulum git log ---------- */
+.log-sub{color:var(--muted);font-size:14.5px;margin-top:8px;line-height:1.6}
+.timeline{position:relative;margin-top:24px;padding-left:34px}
+.timeline::before{
+  content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--amber),rgba(255,180,84,.25));
+}
+.timeline .branch{
+  position:absolute;left:10px;top:46%;width:22px;height:22%;
+  border-left:2px solid var(--violet);border-bottom:2px solid var(--violet);
+  border-bottom-left-radius:14px;opacity:.75;pointer-events:none;
+}
+.commit{position:relative;margin-bottom:14px}
+.commit::before{
+  content:"";position:absolute;left:-30px;top:20px;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--amber);
+}
+.commit.branch-commit{margin-left:22px}
+.commit.branch-commit::before{border-color:var(--violet)}
+.commit-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.commit-card .meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.commit-card .hash{font-family:var(--mono);font-size:12px;color:var(--coral)}
+.commit-card .type{font-family:var(--mono);font-size:12px;font-weight:700}
+.commit-card .type.feat{color:var(--amber)}
+.commit-card .type.merge{color:var(--violet)}
+.commit-card .type.deploy{color:var(--teal)}
+.commit-card .ref{
+  font-family:var(--mono);font-size:10.5px;font-weight:700;padding:2.5px 8px;border-radius:999px;
+  background:rgba(45,212,191,.14);color:var(--teal);border:1px solid rgba(45,212,191,.4);
+}
+.commit-card .ref.ver{background:rgba(167,139,250,.14);color:var(--violet);border-color:rgba(167,139,250,.4)}
+.commit-card p{font-size:15px;font-weight:600;margin-top:6px;line-height:1.45}
+.commit-card small{display:block;color:var(--muted);font-size:13px;line-height:1.55;margin-top:4px}
+
+/* ---------- harga editor ---------- */
+.price-wrap{position:relative;margin-top:22px}
+.code-body{display:flex;font-family:var(--mono);font-size:13px;line-height:1.8;overflow-x:auto}
+.code-lines{
+  flex:0 0 auto;text-align:right;padding:18px 0 18px 16px;color:#6f6690;user-select:none;
+}
+.code-lines span{display:block;padding-right:14px}
+.code-src{flex:1 1 auto;padding:18px 18px 18px 0;min-width:0}
+.code-src .row{display:block;white-space:pre;padding:0 10px;border-radius:6px;margin:0 -10px}
+.code-src .row.hl{background:rgba(255,180,84,.12);box-shadow:inset 2px 0 0 var(--amber)}
+.kw{color:var(--coral)}.var{color:var(--lilac)}.prop{color:var(--lilac)}
+.str{color:var(--coral)}.num{color:var(--violet)}.comment{color:var(--muted);font-style:italic}
+.compiled{
+  position:absolute;right:14px;bottom:-16px;display:inline-flex;align-items:center;gap:7px;
+  background:#33230f;border:1px solid rgba(255,180,84,.55);color:#ffcf87;
+  font-family:var(--mono);font-size:12px;font-weight:700;padding:8px 13px;border-radius:999px;
+  box-shadow:0 14px 30px rgba(0,0,0,.45);
+}
+.compiled svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.buy-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:38px}
+.btn{
+  font-family:var(--mono);font-size:14px;font-weight:700;cursor:pointer;
+  padding:15px 10px;border-radius:14px;border:1px solid var(--line);
+  background:transparent;color:var(--text);transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px)}
+.btn.pro{background:var(--amber);border-color:var(--amber);color:#2b1a02;animation:ring 2.2s ease-in-out infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(255,180,84,.4)}50%{box-shadow:0 0 0 7px rgba(255,180,84,0)}}
+.btn.starter:hover{border-color:var(--teal);color:var(--teal)}
+.guarantee{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center;margin-top:16px;line-height:1.7}
+.divider{height:1px;background:var(--line);margin:40px 0 20px}
+footer{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:center;line-height:1.9}
+footer .prompt{color:var(--amber);font-weight:700}
+
+/* ---------- popup pesanan ---------- */
+.modal{
+  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  padding:18px;background:rgba(10,8,20,.74);backdrop-filter:blur(5px);
+}
+.modal.open{display:flex}
+.modal-card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  max-width:420px;width:100%;max-height:calc(100dvh - 36px);overflow:auto;
+  padding:26px 24px;position:relative;box-shadow:0 34px 80px rgba(0,0,0,.55);
+}
+.modal-card h3{font-size:21px;font-weight:700;padding-right:42px;line-height:1.25}
+.modal-card .sub{color:var(--muted);font-size:13.5px;margin:7px 0 18px;line-height:1.6}
+.modal-close{
+  position:absolute;top:15px;right:15px;width:36px;height:36px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card-2);color:var(--text);
+  display:grid;place-items:center;cursor:pointer;
+}
+.modal-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.field{margin-bottom:14px}
+.field label{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:7px}
+.field input{
+  width:100%;font-family:var(--sans);font-size:15px;color:var(--text);
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;
+}
+.field input:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,180,84,.18)}
+.summary{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:var(--amber-soft);border:1px solid rgba(255,180,84,.35);
+  border-radius:12px;padding:13px 15px;margin:4px 0 16px;font-size:14px;
+}
+.summary b{font-family:var(--mono);color:var(--amber);white-space:nowrap}
+.modal .submit{
+  width:100%;font-family:var(--mono);font-size:14.5px;font-weight:700;cursor:pointer;
+  background:var(--amber);color:#2b1a02;border:0;border-radius:14px;padding:15px;
+}
+.modal-note{font-size:12px;color:var(--muted);margin-top:14px;text-align:center;line-height:1.65}
+
+@media (max-width:380px){
+  .wrap{padding:26px 14px 38px}
+  h1{font-size:27px} h2{font-size:24px}
+  .term-body{font-size:12.5px;padding:16px 14px 18px}
+  .code-body{font-size:12px}
+  .buy-row{grid-template-columns:1fr}
+  .commit.branch-commit{margin-left:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ===== profil ===== -->
+  <section class="profile">
+    <div class="avatar-ring" aria-hidden="true">
+      <div class="avatar">
+        <span class="initials">A<em>P</em></span>
+        <span class="tag">&lt;/&gt; bariskode</span>
+      </div>
+    </div>
+    <h1>Arka Pradana</h1>
+    <p class="role"><span class="punct">&lt;</span>WebMentor<span class="punct"> /&gt;</span></p>
+    <p><span class="status"><span class="dot"></span>terbuka untuk mentoring</span></p>
+
+    <div class="window term">
+      <div class="window-bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="title">zsh — arka@bariskode: ~</span>
+      </div>
+      <div class="term-body">
+        <span class="line"><span class="prompt">$</span> whoami</span>
+        <span class="line out">Pembuat web 6 tahun. Mengajar orang</span>
+        <span class="line out">biasa bikin website pertamanya, pelan-</span>
+        <span class="line out">pelan tapi sampai online.</span>
+        <span class="line"><span class="prompt">$</span> cat ringkasan.json</span>
+        <span class="line"><span class="dim">{</span></span>
+        <span class="line">  <span class="key">"peserta_kelas"</span><span class="dim">:</span> <span class="num">3850</span><span class="dim">,</span></span>
+        <span class="line">  <span class="key">"selesai_sampai_deploy"</span><span class="dim">:</span> <span class="str">"68%"</span><span class="dim">,</span></span>
+        <span class="line">  <span class="key">"penilaian"</span><span class="dim">:</span> <span class="num">4.8</span><span class="dim">,</span></span>
+        <span class="line">  <span class="key">"fokus"</span><span class="dim">:</span> <span class="str">"HTML, CSS, JavaScript"</span></span>
+        <span class="line"><span class="dim">}</span></span>
+        <span class="line"><span class="prompt">$</span> <span class="cursor"></span></span>
+      </div>
+    </div>
+    <p class="example-note">// angka di halaman ini contoh isi template</p>
+
+    <nav class="socials" aria-label="Media sosial contoh">
+      <a href="#" aria-label="GitHub (contoh)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.398 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z"/></svg></a>
+      <a href="#" aria-label="YouTube (contoh)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+      <a href="#" aria-label="X (contoh)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg></a>
+      <a href="#" aria-label="Instagram (contoh)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.73 1.69 4.88 4.88.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.18-1.63 4.73-4.88 4.88-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.73-1.7-4.88-4.88C2.18 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.86 2.38 7.15 2.23 8.42 2.18 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.86c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.86-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.86s-.01-3.67-.07-4.86C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
+      <a href="#" aria-label="Telegram (contoh)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.91 3.79 20.3 20.84c-.25 1.21-.98 1.5-2 .94l-5.5-4.07-2.66 2.57c-.3.3-.54.54-1.1.54l.4-5.66 10.3-9.31c.45-.4-.1-.62-.7-.22L6.6 13.65 1.12 11.94c-1.19-.37-1.21-1.19.25-1.76L22.8 2.3c.99-.37 1.86.22 1.11 1.49z"/></svg></a>
+    </nav>
+
+    <div class="window contrib">
+      <div class="contrib-head">
+        <b>864 kontribusi tahun ini</b>
+        <span>2026</span>
+      </div>
+      <div class="contrib-grid" id="contribGrid" aria-hidden="true"></div>
+      <div class="contrib-legend">
+        <span>sedikit</span>
+        <i style="background:#292140"></i><i style="background:#43306e"></i><i style="background:#7c5cbf"></i><i style="background:#1fae97"></i><i style="background:#ffb454"></i>
+        <span>banyak</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== link / produk ===== -->
+  <section id="tautan">
+    <p class="eyebrow"><span class="prompt">$</span> <span class="cmd">ls ./tautan</span> <span class="dim"># semua siap dijalankan</span></p>
+    <h2>Mau pasang yang mana hari ini?</h2>
+    <div class="cmd-list">
+      <button type="button" class="cmd-card hot" data-order data-item="Kelas Web dari Nol (contoh)" data-price="Rp349.000">
+        <span class="body">
+          <span class="run"><span class="dollar">$</span>npm run kelas-web<span class="badge hot">LARIS</span></span>
+          <span class="desc">// kelas bikin website dari nol sampai online · <span class="price">Rp349rb</span></span>
+        </span>
+        <span class="enter"><svg viewBox="0 0 24 24"><path d="M9 10 4 5l5-5"/><path d="M4 5h10a6 6 0 0 1 6 6v8"/></svg></span>
+      </button>
+      <button type="button" class="cmd-card teal" data-order data-item="Source Code Starter Toko (contoh)" data-price="Rp229.000">
+        <span class="body">
+          <span class="run"><span class="dollar">$</span>git clone starter-toko</span>
+          <span class="desc">// source code toko online, tinggal ganti isi · <span class="price">Rp229rb</span></span>
+        </span>
+        <span class="enter"><svg viewBox="0 0 24 24"><path d="M9 10 4 5l5-5"/><path d="M4 5h10a6 6 0 0 1 6 6v8"/></svg></span>
+      </button>
+      <button type="button" class="cmd-card violet" data-order data-item="Paket Komponen UI (contoh)" data-price="Rp89.000">
+        <span class="body">
+          <span class="run"><span class="dollar">$</span>npx komponen-ui</span>
+          <span class="desc">// 80 komponen tampilan siap tempel · <span class="price">Rp89rb</span></span>
+        </span>
+        <span class="enter"><svg viewBox="0 0 24 24"><path d="M9 10 4 5l5-5"/><path d="M4 5h10a6 6 0 0 1 6 6v8"/></svg></span>
+      </button>
+      <button type="button" class="cmd-card coral" data-order data-item="Peta Belajar Web 2026 (gratis, contoh)" data-price="Gratis">
+        <span class="body">
+          <span class="run"><span class="dollar">$</span>curl /peta-belajar.pdf<span class="badge free">GRATIS</span></span>
+          <span class="desc">// urutan belajar web 2026, satu halaman · <span class="price">gratis</span></span>
+        </span>
+        <span class="enter"><svg viewBox="0 0 24 24"><path d="M9 10 4 5l5-5"/><path d="M4 5h10a6 6 0 0 1 6 6v8"/></svg></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== kurikulum ===== -->
+  <section id="kurikulum">
+    <p class="eyebrow"><span class="prompt">$</span> <span class="cmd">git log --graph --oneline</span></p>
+    <h2>Kurikulum kelas</h2>
+    <p class="log-sub">10 modul, 42 video, 3 proyek nyata. Urutannya seperti riwayat commit: tiap langkah nyambung ke langkah berikutnya.</p>
+    <div class="timeline">
+      <span class="branch" aria-hidden="true"></span>
+      <div class="commit">
+        <div class="commit-card">
+          <div class="meta"><span class="hash">a3f9c1e</span><span class="type feat">feat:</span><span class="ref">HEAD → main</span></div>
+          <p>Siapkan alat &amp; halaman pertama</p>
+          <small>Pasang editor, kenalan HTML, dan halaman profil pertamamu tampil di browser.</small>
+        </div>
+      </div>
+      <div class="commit">
+        <div class="commit-card">
+          <div class="meta"><span class="hash">b71d204</span><span class="type feat">feat:</span></div>
+          <p>Tampilan rapi dengan CSS</p>
+          <small>Warna, jarak, huruf, dan tata letak yang enak dilihat di HP maupun laptop.</small>
+        </div>
+      </div>
+      <div class="commit">
+        <div class="commit-card">
+          <div class="meta"><span class="hash">c58e9aa</span><span class="type feat">feat:</span></div>
+          <p>JavaScript: tombol yang hidup</p>
+          <small>Menu, popup, hitung harga, dan formulir yang mengirim pesan ke WhatsApp.</small>
+        </div>
+      </div>
+      <div class="commit branch-commit">
+        <div class="commit-card">
+          <div class="meta"><span class="hash">d04b7f3</span><span class="type feat">feat:</span><span class="ref ver">cabang: toko</span></div>
+          <p>Katalog produk &amp; keranjang sederhana</p>
+          <small>Cabang proyek: daftar produk, pencarian, dan tombol pesan per barang.</small>
+        </div>
+      </div>
+      <div class="commit">
+        <div class="commit-card">
+          <div class="meta"><span class="hash">e92a610</span><span class="type merge">merge:</span><span class="ref ver">v1.0</span></div>
+          <p>Gabung jadi website toko utuh</p>
+          <small>Semua bagian disatukan: beranda, katalog, tentang, dan kontak.</small>
+        </div>
+      </div>
+      <div class="commit">
+        <div class="commit-card">
+          <div class="meta"><span class="hash">f17c8d5</span><span class="type deploy">deploy:</span><span class="ref ver">v2.0</span></div>
+          <p>Online dengan domain sendiri</p>
+          <small>Unggah ke hosting gratis, pasang domain, dan cek tampilan di HP sungguhan.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== harga ===== -->
+  <section id="paket">
+    <p class="eyebrow"><span class="prompt">$</span> <span class="cmd">code paket.ts</span></p>
+    <h2>Pilih paket belajarmu</h2>
+    <div class="price-wrap">
+      <div class="window">
+        <div class="window-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span class="title">paket.ts — Kelas Web dari Nol</span>
+        </div>
+        <div class="code-body">
+          <div class="code-lines" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+          </div>
+          <div class="code-src">
+            <span class="row"><span class="kw">const</span> <span class="var">paket</span> = {</span>
+            <span class="row">  <span class="prop">pemula</span>: {</span>
+            <span class="row">    <span class="prop">harga</span>: <span class="num">179_000</span>,</span>
+            <span class="row">    <span class="prop">modul</span>: <span class="str">"1–5"</span>,</span>
+            <span class="row">  },</span>
+            <span class="row hl">  <span class="prop">lengkap</span>: { <span class="comment">// paling dipilih</span></span>
+            <span class="row hl">    <span class="prop">harga</span>: <span class="num">349_000</span>,</span>
+            <span class="row hl">    <span class="prop">modul</span>: <span class="str">"semua"</span>,</span>
+            <span class="row hl">    <span class="prop">bonus</span>: [<span class="str">"source code"</span>, <span class="str">"ulasan"</span>],</span>
+            <span class="row hl">    <span class="prop">akses</span>: <span class="str">"selamanya"</span>,</span>
+            <span class="row hl">  },</span>
+            <span class="row">};</span>
+          </div>
+        </div>
+      </div>
+      <span class="compiled"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Berhasil di-compile · 0,9 dtk</span>
+    </div>
+
+    <div class="buy-row">
+      <button type="button" class="btn starter" data-order data-item="Paket Pemula — Kelas Web dari Nol (contoh)" data-price="Rp179.000">Pemula · Rp179rb</button>
+      <button type="button" class="btn pro" data-order data-item="Paket Lengkap — Kelas Web dari Nol (contoh)" data-price="Rp349.000">Lengkap · Rp349rb</button>
+    </div>
+    <p class="guarantee">// contoh: garansi 5 hari uang kembali<br>harga &amp; isi paket contoh template</p>
+  </section>
+
+  <div class="divider"></div>
+  <footer>
+    <p><span class="prompt">$</span> exit 0 — © 2026 Arka Pradana · Baris Kode</p>
+    <p>Halaman contoh template. Nama, angka, dan harga<br>di halaman ini contoh isi, bukan penawaran asli.</p>
+  </footer>
+</main>
+
+<!-- ===== popup pesanan ===== -->
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Tutup">
+      <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 id="modalTitle">Pesan lewat WhatsApp</h3>
+    <p class="sub">Isi singkat saja. Setelah tombol ditekan, WhatsApp terbuka dengan pesan yang sudah terisi.</p>
+    <form id="orderForm">
+      <div class="field">
+        <label for="fNama">nama lengkap</label>
+        <input id="fNama" name="nama" type="text" autocomplete="name" placeholder="Nama kamu" required>
+      </div>
+      <div class="field">
+        <label for="fWa">nomor WhatsApp</label>
+        <input id="fWa" name="wa" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required>
+      </div>
+      <div class="field">
+        <label for="fEmail">email untuk tautan akses</label>
+        <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+      </div>
+      <div class="summary"><span id="summaryItem">Paket Lengkap (contoh)</span><b id="summaryPrice">Rp349.000</b></div>
+      <button type="submit" class="submit">$ kirim-ke-whatsapp</button>
+      <p class="modal-note">Tidak ada pembayaran yang diproses dari halaman contoh ini. Pembayaran diatur langsung dengan penjual lewat WhatsApp.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* grafik kontribusi: pola tetap agar tampilan stabil */
+  var grid=document.getElementById('contribGrid');
+  if(grid){
+    var seed=42;
+    function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+    var html='';
+    for(var i=0;i<26*7;i++){
+      var r=rnd(),cls='';
+      if(r>0.86)cls='l4';else if(r>0.68)cls='l3';else if(r>0.48)cls='l2';else if(r>0.30)cls='l1';
+      html+='<i'+(cls?' class="'+cls+'"':'')+'></i>';
+    }
+    grid.innerHTML=html;
+  }
+
+  /* popup pesanan */
+  var modal=document.getElementById('orderModal');
+  var firstField=document.getElementById('fNama');
+  var summaryItem=document.getElementById('summaryItem');
+  var summaryPrice=document.getElementById('summaryPrice');
+  var lastTrigger=null;
+
+  function openModal(btn){
+    lastTrigger=btn;
+    if(btn){
+      summaryItem.textContent=btn.getAttribute('data-item')||'Paket (contoh)';
+      summaryPrice.textContent=btn.getAttribute('data-price')||'';
+    }
+    modal.classList.add('open');
+    document.body.style.overflow='hidden';
+    setTimeout(function(){firstField.focus({preventScroll:true});},60);
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.style.overflow='';
+    if(lastTrigger)lastTrigger.focus({preventScroll:true});
+  }
+  document.querySelectorAll('[data-order]').forEach(function(b){
+    b.addEventListener('click',function(){openModal(b);});
+  });
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();
+  });
+  document.getElementById('orderForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nama=document.getElementById('fNama').value.trim();
+    var wa=document.getElementById('fWa').value.trim();
+    var email=document.getElementById('fEmail').value.trim();
+    var teks='Halo, saya '+nama+'.\n'+
+      'Saya mau pesan: '+summaryItem.textContent+' ('+summaryPrice.textContent+').\n'+
+      'Nomor WhatsApp saya: '+wa+'\n'+
+      'Email untuk tautan akses: '+email;
+    window.open('https://wa.me/6280000000000?text='+encodeURIComponent(teks),'_blank');
+    closeModal();
+  });
+})();
+</script>
+<script src="lisensi.js"></script></body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kertas Janji — Undangan Pernikahan Cetak Tekan</title>
+<meta name="description" content="Undangan pernikahan cetak tekan di kertas katun dengan segel lilin. Mulai 50 lembar, kirim ke seluruh Indonesia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Work Sans",system-ui,sans-serif;background:#f4f1ea;color:#2b2a25;line-height:1.6;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,100% - 40px);margin:0 auto}
+header{position:sticky;top:0;z-index:50;background:#e6e1d6}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:"Libre Baskerville",Georgia,serif;font-size:22px;letter-spacing:-.02em}
+.links{display:flex;gap:28px;font-size:15.5px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:2px;font-weight:500;font-size:16px;border:1.5px solid #2b2a25;white-space:nowrap}
+.btn.solid{background:#5a5a41;border-color:#5a5a41;color:#f8f5ec}
+.btn.ghost{background:transparent;color:#2b2a25}
+.btn.cream{background:#e6dcc0;border-color:#e6dcc0;color:#2b2a25}
+.btn.full{width:100%;min-height:48px;font-size:15.5px}
+.burger{display:none;width:42px;height:42px;border:1px solid #b9b29c;border-radius:2px;background:transparent;cursor:pointer;padding:10px}
+.burger svg{width:100%;height:100%;stroke:#2b2a25;stroke-width:2;fill:none;stroke-linecap:round}
+.mobile-menu{display:none;background:#e6e1d6;padding:8px 20px 18px}
+.mobile-menu a{display:block;padding:10px 0;font-weight:600}
+section{scroll-margin-top:72px}
+.hero{background:#e6e1d6}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 0 84px}
+h1,h2{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;line-height:1.18;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(40px,5vw,62px);max-width:620px}
+h2{font-size:clamp(32px,3.6vw,44px);max-width:700px}
+.lead{font-size:19px;color:#625f54;max-width:520px;margin:26px 0 34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-photos{position:relative;min-height:620px}
+.hero-main{position:absolute;right:0;top:0;width:78%;height:620px;border-radius:2px;overflow:hidden}
+.hero-small{position:absolute;left:0;bottom:36px;width:42%;height:300px;border-radius:2px;overflow:hidden;border:8px solid #e6e1d6}
+.sec{padding:104px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.sec-head p{color:#6a675c;font-size:17.5px;max-width:430px;margin:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card img{aspect-ratio:292/380;height:auto;border-radius:2px}
+.card h3,.paper h3,.step h3{font-size:21px;font-weight:500;margin:20px 0 4px}
+.card p,.paper p,.step p{color:#6a675c;margin:0 0 10px}
+.price{font-size:21px;font-weight:500;margin:8px 0 18px}
+.alt{background:#e6e1d6}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.paper img{aspect-ratio:397/460;height:auto;border-radius:2px}
+.paper.p2{margin-top:64px}.paper.p2 img{aspect-ratio:397/540}
+.banner{position:relative;min-height:560px;display:flex;align-items:center;color:#f5f1e6;overflow:hidden}
+.banner img{position:absolute;inset:0}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,24,18,.92),rgba(25,24,18,.55) 55%,rgba(25,24,18,.15))}
+.banner .wrap{position:relative;z-index:2}
+.banner h2{max-width:620px}
+.thead,.trow{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;align-items:center}
+.thead{color:#6a675c;font-size:15px;padding-bottom:16px}
+.trow{border-top:1px solid #d8d2c4;padding:26px 0;font-size:17px}
+.trow:last-of-type{border-bottom:1px solid #d8d2c4}
+.tq{font-family:"Libre Baskerville",Georgia,serif;font-size:25px}
+.trow span{display:none;color:#6a675c;font-size:14px}
+.note{color:#6a675c;font-size:15px;margin-top:22px}
+.step img{aspect-ratio:395/434;height:auto;border-radius:2px}
+.step-no{color:#5a5a41;font-weight:700;margin-top:20px;letter-spacing:.12em;font-size:13px}
+.step h3{font-family:"Libre Baskerville",Georgia,serif;font-size:26px;margin-top:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;border-radius:2px;overflow:hidden}
+.split-photo{min-height:620px}
+.split-panel{background:#33342a;color:#f2efe4;padding:64px 56px;display:flex;flex-direction:column;justify-content:center}
+.split-panel h2{color:#f2efe4}
+.split-panel .sub{color:#b9b7a7;font-size:17.5px;margin:18px 0 30px}
+.split-list{list-style:none;margin:0;padding:0}
+.split-list li{padding:16px 0;border-top:1px solid #54554a;font-size:16.5px}
+.big-price{font-family:"Libre Baskerville",Georgia,serif;font-size:44px;margin:34px 0 22px}
+.split-note{color:#b9b7a7;font-size:15px;margin-top:16px}
+.center{text-align:center}.center h2{margin:0 auto 56px}
+.stars{display:flex;gap:3px;justify-content:center;margin-bottom:20px}
+.stars svg{width:21px;height:21px;fill:#5a5a41}
+.testi{text-align:center;padding:0 12px}
+.testi p{font-size:19px;margin:0 0 22px}
+.testi b{display:block;font-weight:500}
+.testi span{color:#625f54;font-size:15px}
+.example-note{text-align:center;color:#625f54;font-size:14px;margin-top:44px}
+.faq{max-width:760px;margin:0 auto}
+.faq details{border-top:1px solid #d8d2c4;padding:22px 4px}
+.faq details:last-child{border-bottom:1px solid #d8d2c4}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:18px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:18px;height:18px;flex:none;fill:none;stroke:#2b2a25;stroke-width:2.2;stroke-linecap:round;transition:transform .2s}
+.faq details[open] summary svg{transform:rotate(180deg)}
+.faq p{color:#6a675c;margin:14px 0 0}
+footer{background:#33342a;color:#f2efe4;padding:84px 0 40px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:40px}
+.foot-logo{font-family:"Libre Baskerville",Georgia,serif;font-size:40px;margin-bottom:18px}
+footer p{color:#b9b7a7;max-width:380px}
+footer h4{margin:0 0 18px;font-size:16px;font-weight:500}
+footer a{display:block;color:#b9b7a7;padding:6px 0}
+.foot-bottom{border-top:1px solid #54554a;margin-top:56px;padding-top:26px;color:#b9b7a7;font-size:14.5px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:1024px){
+ .grid4{grid-template-columns:repeat(2,1fr)}
+ .hero-grid{grid-template-columns:1fr;padding:56px 0 72px}
+ .hero-photos{min-height:560px}.hero-main{height:560px;width:72%}
+ .split{grid-template-columns:1fr}.split-photo{min-height:420px}
+ .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:767px){
+ .wrap{width:calc(100% - 32px)}
+ .links,.nav .btn{display:none}.burger{display:block}
+ .mobile-menu.open{display:block}
+ .hero-grid{padding:44px 0 56px;gap:36px}
+ .hero-cta .btn{flex:1;padding:0 12px}
+ .hero-photos{min-height:460px}.hero-main{height:460px;width:80%}.hero-small{height:220px;width:46%}
+ .sec{padding:72px 0}
+ .sec-head{display:block;margin-bottom:40px}.sec-head p{margin-top:16px}
+ .grid4,.grid3{grid-template-columns:1fr}
+ .paper.p2{margin-top:0}
+ .banner{min-height:420px}
+ .thead{display:none}
+ .trow{grid-template-columns:1fr;gap:8px;padding:24px 0}
+ .trow span{display:inline-block;width:110px}
+ .split-panel{padding:44px 24px}
+ .foot-grid{grid-template-columns:1fr}
+}
+</style></head><body>
+<header><div class="wrap nav"><a class="logo" href="#atas">Kertas Janji</a>
+<nav class="links"><a href="#desain">Desain</a><a href="#bahan">Bahan</a><a href="#harga">Harga</a><a href="#tanya">Tanya</a></nav>
+<a class="btn solid" href="#contoh">Minta contoh</a>
+<button class="burger" aria-label="Buka menu" onclick="document.querySelector('.mobile-menu').classList.toggle('open')"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+<nav class="mobile-menu"><a href="#desain">Desain</a><a href="#bahan">Bahan</a><a href="#harga">Harga</a><a href="#tanya">Tanya</a><a href="#contoh">Minta contoh</a></nav></header>
+
+<section class="hero" id="atas"><div class="wrap hero-grid">
+<div><h1>Undangan yang terasa niat sejak dipegang</h1>
+<p class="lead">Dicetak tekan di atas kertas katun, ditutup segel lilin yang dituang satu-satu. Pesan mulai 50 lembar, dikirim ke seluruh Indonesia.</p>
+<div class="hero-cta"><a class="btn solid" href="#desain">Lihat desain</a><a class="btn ghost" href="#contoh">Minta contoh</a></div></div>
+<div class="hero-photos"><div class="hero-main"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=1000&q=80&auto=format&fit=crop" alt="Cincin kawin di atas bunga merah muda"></div>
+<div class="hero-small"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=80&auto=format&fit=crop" alt="Tangan mempelai dengan cincin dan buket"></div></div>
+</div></section>
+
+<section class="sec" id="desain"><div class="wrap">
+<div class="sec-head"><h2>Empat arah desain, detailnya bisa disesuaikan</h2><p>Harga contoh untuk 100 lembar, sudah termasuk amplop dan segel lilin.</p></div>
+<div class="grid4"><article class="card"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80&auto=format&fit=crop" alt="Buket bunga pengantin bernuansa lembut" loading="lazy"><h3>Melati</h3><p>Putih gading, pita satin tipis, bunga kering kecil</p><div class="price">Rp2.450.000</div><a class="btn solid full" href="https://wa.me/6280000000000?text=Halo%2C%20saya%20mau%20template%20Kertas%20Janji%20desain%20Melati." target="_blank" rel="noopener">Pesan Melati</a></article><article class="card"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=700&q=80&auto=format&fit=crop" alt="Dua tangan mempelai saling menggenggam" loading="lazy"><h3>Senja</h3><p>Amplop cokelat muda dengan tinta tembaga</p><div class="price">Rp1.950.000</div><a class="btn solid full" href="https://wa.me/6280000000000?text=Halo%2C%20saya%20mau%20template%20Kertas%20Janji%20desain%20Senja." target="_blank" rel="noopener">Pesan Senja</a></article><article class="card"><img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=700&q=80&auto=format&fit=crop" alt="Pasangan pengantin di tepi danau" loading="lazy"><h3>Rimba</h3><p>Hijau daun pekat, aksen garis emas tipis</p><div class="price">Rp2.750.000</div><a class="btn solid full" href="https://wa.me/6280000000000?text=Halo%2C%20saya%20mau%20template%20Kertas%20Janji%20desain%20Rimba." target="_blank" rel="noopener">Pesan Rimba</a></article><article class="card"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&q=80&auto=format&fit=crop" alt="Pasangan pengantin dirayakan tamu" loading="lazy"><h3>Aksara</h3><p>Tipografi besar, tanpa ornamen berlebihan</p><div class="price">Rp1.750.000</div><a class="btn solid full" href="https://wa.me/6280000000000?text=Halo%2C%20saya%20mau%20template%20Kertas%20Janji%20desain%20Aksara." target="_blank" rel="noopener">Pesan Aksara</a></article></div></div></section>
+
+<section class="sec alt" id="bahan"><div class="wrap">
+<div class="sec-head"><h2>Rasakan dulu kertasnya, baru tentukan</h2><p>Tiga bahan yang selalu kami stok. Contoh lembarannya bisa kami kirimkan.</p></div>
+<div class="grid3"><article class="paper p1"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80&auto=format&fit=crop" alt="Ujung pena menulis di atas kertas" loading="lazy"><h3>Katun serat panjang</h3><p>Seratnya terasa saat diraba dan hasil tekannya paling dalam.</p></article><article class="paper p2"><img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&q=80&auto=format&fit=crop" alt="Dinding berisi lembaran kertas lama" loading="lazy"><h3>Kertas daur ulang</h3><p>Warna tidak seragam, cocok untuk konsep rustic dan outdoor.</p></article><article class="paper p3"><img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=80&auto=format&fit=crop" alt="Buku catatan dan pena di meja" loading="lazy"><h3>Ivory matte tebal</h3><p>Permukaan rata untuk foto, denah, dan teks berukuran kecil.</p></article></div></div></section>
+
+<section class="banner"><img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1800&q=80&auto=format&fit=crop" alt="Rangkaian bunga di area resepsi pernikahan" loading="lazy">
+<div class="wrap"><h2>Hurufnya menekan masuk ke kertas, bukan sekadar tinta di permukaan.</h2></div></section>
+
+<section class="sec" id="harga"><div class="wrap">
+<div class="sec-head"><h2>Semakin banyak, semakin ringan per lembarnya</h2><p>Contoh hitungan desain Aksara, termasuk satu kali contoh fisik sebelum produksi.</p></div>
+<div class="thead"><div>Jumlah</div><div>Per lembar</div><div>Total</div><div>Estimasi selesai</div></div>
+<div class="trow"><div class="tq">50 lembar</div><div><span>Per lembar</span>Rp32 ribu</div><div><span>Total</span>Rp1,6 juta</div><div><span>Estimasi</span>10 hari kerja</div></div><div class="trow"><div class="tq">100 lembar</div><div><span>Per lembar</span>Rp24 ribu</div><div><span>Total</span>Rp2,4 juta</div><div><span>Estimasi</span>13 hari kerja</div></div><div class="trow"><div class="tq">200 lembar</div><div><span>Per lembar</span>Rp19 ribu</div><div><span>Total</span>Rp3,8 juta</div><div><span>Estimasi</span>17 hari kerja</div></div><div class="trow"><div class="tq">300 lembar</div><div><span>Per lembar</span>Rp16 ribu</div><div><span>Total</span>Rp4,8 juta</div><div><span>Estimasi</span>21 hari kerja</div></div>
+<p class="note">Harga contoh dan belum termasuk ongkos kirim. Desain serta bahan lain menyesuaikan.</p>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<div class="sec-head"><h2>Dari kirim nama sampai paket tiba</h2><p>Tiga tahap yang selalu kami kabari lewat WhatsApp, jadi kamu tahu posisinya.</p></div>
+<div class="grid3"><article class="step"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80&auto=format&fit=crop" alt="Tangan mempelai dengan cincin dan buket" loading="lazy"><div class="step-no">01</div><h3>Tahap awal</h3><p>Kirim nama, tanggal, dan susunan acara. Ejaan kami cek satu per satu.</p></article><article class="step"><img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=800&q=80&auto=format&fit=crop" alt="Dekorasi bunga pada tiang kayu" loading="lazy"><div class="step-no">02</div><h3>Contoh fisik</h3><p>Satu set contoh dikirim ke alamatmu untuk dicek warna dan tekannya.</p></article><article class="step"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=800&q=80&auto=format&fit=crop" alt="Cincin di atas bunga merah muda" loading="lazy"><div class="step-no">03</div><h3>Produksi</h3><p>Setelah disetujui, undangan dicetak, disegel, lalu dikemas rapi.</p></article></div></div></section>
+
+<section class="sec" id="contoh"><div class="wrap"><div class="split">
+<div class="split-photo"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1100&q=80&auto=format&fit=crop" alt="Dua kursi pengantin berhias bunga di taman" loading="lazy"></div>
+<div class="split-panel"><h2>Paket contoh fisik</h2><p class="sub">Biar keputusanmu tidak hanya berdasarkan foto di layar.</p>
+<ul class="split-list"><li>Empat undangan jadi dari desain berbeda</li><li>Tiga lembar contoh bahan kertas</li><li>Dua pilihan warna segel lilin</li><li>Ongkos kirim untuk wilayah Jawa</li></ul>
+<div class="big-price">Rp85.000</div>
+<a class="btn cream full" href="https://wa.me/6280000000000?text=Halo%2C%20saya%20mau%20template%20Kertas%20Janji." target="_blank" rel="noopener">Pesan paket contoh</a>
+<p class="split-note">Nilainya mengurangi tagihan bila kamu lanjut memesan.</p></div>
+</div></div></section>
+
+<section class="sec alt"><div class="wrap center"><h2>Cerita dari pasangan yang sudah menyebar undangan</h2>
+<div class="grid3"><article class="testi"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></div><p>“Undangannya masih disimpan ibu saya di lemari kaca, katanya sayang kalau dibuang.”</p><b>Rani — Surabaya</b><span>Desain Melati, 120 lembar</span></article><article class="testi"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></div><p>“Ejaan nama orang tua sempat keliru dari saya, ketahuan sebelum naik cetak.”</p><b>Bagas — Semarang</b><span>Desain Aksara, 80 lembar</span></article><article class="testi"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></div><p>“Segelnya rapi semua, tidak ada yang miring. Tamu banyak yang foto dulu sebelum buka.”</p><b>Sinta — Bandung</b><span>Desain Rimba, 200 lembar</span></article></div>
+<p class="example-note">Testimoni contoh — ganti dengan ulasan pelanggan asli sebelum dipakai berjualan.</p>
+</div></section>
+
+<section class="sec" id="tanya"><div class="wrap center"><h2>Hal yang sering ditanyakan</h2>
+<div class="faq" style="text-align:left"><details open><summary>Minimal pesan berapa?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Mulai 50 lembar untuk semua desain. Di bawah itu biaya persiapan cetaknya jadi tidak sebanding.</p></details><details><summary>Bisa ganti warna amplop dan segel?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Bisa. Pilihan warna kami kirimkan saat konsultasi, menyesuaikan tema acara dan stok bahan.</p></details><details><summary>Nama tamu bisa dicetak sekalian?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Bisa, kirim daftar namanya dalam format tabel. Ada biaya tambahan per amplop yang kami infokan di awal.</p></details><details><summary>Kalau hasil cetak ada yang cacat?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Foto bagian yang cacat saat paket dibuka, kami cetak ulang jumlah tersebut tanpa biaya tambahan.</p></details></div></div></section>
+
+<footer><div class="wrap"><div class="foot-grid">
+<div><div class="foot-logo">Kertas Janji</div><p>Studio undangan cetak skala kecil. Setiap pesanan kami kerjakan bergiliran supaya tekannya tetap dalam dan segelnya rapi.</p></div>
+<div><h4>Belanja</h4><a href="#desain">Desain</a><a href="#bahan">Bahan</a><a href="#contoh">Paket contoh</a></div>
+<div><h4>Bantuan</h4><a href="#harga">Harga</a><a href="#tanya">Tanya jawab</a><a href="https://wa.me/6280000000000?text=Halo%2C%20saya%20mau%20template%20Kertas%20Janji." target="_blank" rel="noopener">WhatsApp</a></div>
+<div><h4>Studio</h4><p>Jl. Kenanga No. 12, Yogyakarta<br>Senin–Sabtu<br>09.00–17.00 WIB</p></div>
+</div><div class="foot-bottom"><span>© 2026 Kertas Janji</span><span>Pembayaran transfer bank, QRIS, dan e-wallet</span></div>
+</div></footer>
+<!-- kertas-janji-popup-20261222 -->
+<style>
+.kj-pop-bd{position:absolute;left:0;right:0;top:0;z-index:200;background:rgba(29,28,22,.58);display:none}
+.kj-pop-bd.open{display:block}
+.kj-pop{position:absolute;left:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 28px));max-height:calc(100vh - 28px);overflow-y:auto;background:#f4f1ea;color:#2b2a25;border-radius:2px;box-shadow:0 24px 60px rgba(20,19,14,.35);padding:34px 34px 30px;font-family:"Work Sans",system-ui,sans-serif}
+.kj-pop-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border:1px solid #c9c2ab;background:transparent;border-radius:2px;cursor:pointer;padding:9px}
+.kj-pop-x svg{width:100%;height:100%;stroke:#2b2a25;stroke-width:2;fill:none;stroke-linecap:round}
+.kj-pop h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:28px;line-height:1.25;letter-spacing:-.02em;margin:0 40px 6px 0}
+.kj-pop-sub{color:#6a675c;font-size:15px;margin:0 0 20px}
+.kj-pop-sum{border-top:1px solid #d8d2c4;border-bottom:1px solid #d8d2c4;padding:14px 0;margin-bottom:20px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.kj-pop-sum small{color:#6a675c;display:block;font-size:13.5px}
+.kj-pop-total{font-family:"Libre Baskerville",Georgia,serif;font-size:24px;white-space:nowrap}
+.kj-pop label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+.kj-pop input,.kj-pop select,.kj-pop textarea{display:block;width:100%;margin-top:6px;padding:12px 13px;border:1.5px solid #c9c2ab;border-radius:2px;background:#fbf9f3;color:#2b2a25;font:400 16px "Work Sans",system-ui,sans-serif}
+.kj-pop textarea{min-height:72px;resize:vertical}
+.kj-pop input:focus,.kj-pop select:focus,.kj-pop textarea:focus{outline:2px solid #5a5a41;outline-offset:1px}
+.kj-pop .err{color:#9c3b2e;font-size:13.5px;font-weight:600;margin:-6px 0 14px;display:none}
+.kj-pop-send{width:100%;min-height:54px;border:1.5px solid #5a5a41;background:#5a5a41;color:#f8f5ec;border-radius:2px;font:600 16px "Work Sans",system-ui,sans-serif;cursor:pointer}
+.kj-pop-note{color:#6a675c;font-size:13.5px;text-align:center;margin:14px 0 0}
+@media(max-width:560px){.kj-pop{padding:28px 20px 24px}.kj-pop h3{font-size:24px}.kj-pop-total{font-size:20px}}
+</style>
+<div class="kj-pop-bd" id="kjPopBd" aria-hidden="true"><div class="kj-pop" role="dialog" aria-modal="true" aria-labelledby="kjPopTitle">
+<button type="button" class="kj-pop-x" id="kjPopX" aria-label="Tutup form pesanan"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<h3 id="kjPopTitle">Pesan</h3><p class="kj-pop-sub" id="kjPopSub"></p>
+<div class="kj-pop-sum"><div><small id="kjPopSumLabel">Estimasi total</small><small id="kjPopPer"></small></div><div class="kj-pop-total" id="kjPopTotal"></div></div>
+<form id="kjPopForm" novalidate>
+<label>Nama<input id="kjNama" type="text" autocomplete="name" placeholder="Nama kamu"></label>
+<label>Nomor WhatsApp<input id="kjWa" type="tel" autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+<label id="kjQtyWrap">Jumlah lembar<select id="kjQty"><option value="50">50 lembar</option><option value="100" selected>100 lembar</option><option value="200">200 lembar</option><option value="300">300 lembar</option></select></label>
+<label>Tanggal acara <span style="font-weight:400;color:#6a675c">(opsional)</span><input id="kjTgl" type="date"></label>
+<label>Catatan <span style="font-weight:400;color:#6a675c">(opsional)</span><textarea id="kjCat" placeholder="Warna amplop, segel, atau permintaan lain"></textarea></label>
+<p class="err" id="kjErr"></p>
+<button type="submit" class="kj-pop-send">Kirim pesanan via WhatsApp</button>
+<p class="kj-pop-note">Pesanan diteruskan ke WhatsApp kami. Harga final dikonfirmasi admin sebelum produksi.</p>
+</form></div></div>
+<script>
+(function(){
+if(window.__kjPop)return;window.__kjPop=1;
+var HARGA={Melati:2450000,Senja:1950000,Rimba:2750000,Aksara:1750000};
+var RASIO={50:1600000/2400000,100:1,200:3800000/2400000,300:4800000/2400000};
+var SUB={Melati:'Putih gading, pita satin tipis, bunga kering kecil',Senja:'Amplop cokelat muda dengan tinta tembaga',Rimba:'Hijau daun pekat, aksen garis emas tipis',Aksara:'Tipografi besar, tanpa ornamen berlebihan'};
+var bd=document.getElementById('kjPopBd'),panel=bd.querySelector('.kj-pop');
+var cur={nama:'',paket:false};
+function rp(n){return 'Rp'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function estimasi(){if(cur.paket)return 85000;var q=+document.getElementById('kjQty').value;
+ return Math.round(HARGA[cur.nama]*RASIO[q]/5000)*5000;}
+function refresh(){var t=estimasi();document.getElementById('kjPopTotal').textContent=rp(t);
+ document.getElementById('kjPopPer').textContent=cur.paket?'1 paket contoh fisik':'sekitar '+rp(t/+document.getElementById('kjQty').value)+' per lembar, termasuk amplop dan segel';}
+function place(){bd.style.height=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)+'px';
+ var top,vh=window.innerHeight;
+ try{if(window.parent!==window&&window.frameElement){var r=window.frameElement.getBoundingClientRect();
+  vh=window.parent.innerHeight;top=Math.max(0,-r.top)+vh/2;}
+ else top=window.scrollY+vh/2;}catch(e){top=window.scrollY+vh/2;}
+ panel.style.maxHeight=(vh-28)+'px';panel.style.top=top+'px';}
+function lock(on){try{document.body.style.overflow=on?'hidden':'';
+ if(window.parent!==window)window.parent.document.body.style.overflow=on?'hidden':'';}catch(e){}}
+function open(nama,paket){cur={nama:nama,paket:paket};
+ document.getElementById('kjPopTitle').textContent=paket?'Pesan paket contoh':'Pesan '+nama;
+ document.getElementById('kjPopSub').textContent=paket?'Empat undangan jadi, tiga contoh bahan, dua warna segel lilin.':SUB[nama];
+ document.getElementById('kjPopSumLabel').textContent=paket?'Harga paket':'Estimasi total';
+ document.getElementById('kjQtyWrap').style.display=paket?'none':'block';
+ document.getElementById('kjErr').style.display='none';
+ refresh();bd.classList.add('open');bd.setAttribute('aria-hidden','false');place();lock(true);
+ setTimeout(function(){document.getElementById('kjNama').focus({preventScroll:true});},60);}
+function close(){bd.classList.remove('open');bd.setAttribute('aria-hidden','true');lock(false);}
+document.getElementById('kjPopX').addEventListener('click',close);
+bd.addEventListener('click',function(e){if(e.target===bd)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bd.classList.contains('open'))close();});
+window.addEventListener('resize',function(){if(bd.classList.contains('open'))place();});
+document.getElementById('kjQty').addEventListener('change',refresh);
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(!a)return;
+ var txt=(a.textContent||'').trim();
+ var m=txt.match(/^Pesan (Melati|Senja|Rimba|Aksara)$/);
+ if(m){e.preventDefault();open(m[1],false);return;}
+ if(/^Pesan paket contoh$/i.test(txt)||/^Minta contoh$/i.test(txt)){e.preventDefault();open('Paket contoh',true);}});
+document.getElementById('kjPopForm').addEventListener('submit',function(e){e.preventDefault();
+ var nama=document.getElementById('kjNama').value.trim();
+ var wa=document.getElementById('kjWa').value.trim();
+ var err=document.getElementById('kjErr');
+ if(!nama||wa.replace(/\D/g,'').length<9){err.textContent='Isi nama dan nomor WhatsApp yang valid dulu ya.';
+  err.style.display='block';document.getElementById(!nama?'kjNama':'kjWa').focus();return;}
+ var tgl=document.getElementById('kjTgl').value,cat=document.getElementById('kjCat').value.trim();
+ var lines=['Halo Kertas Janji, saya mau pesan.','',
+  'Pesanan: '+(cur.paket?'Paket contoh fisik':'Undangan desain '+cur.nama)];
+ if(!cur.paket)lines.push('Jumlah: '+document.getElementById('kjQty').value+' lembar');
+ lines.push((cur.paket?'Harga: ':'Estimasi total: ')+rp(estimasi()),'Nama: '+nama,'WhatsApp: '+wa);
+ if(tgl){var d=new Date(tgl+'T00:00:00');
+  lines.push('Tanggal acara: '+d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}));}
+ if(cat)lines.push('Catatan: '+cat);
+ window.open('https://wa.me/6280000000000?text='+encodeURIComponent(lines.join('\n')),'_blank');});
+})();
+</script>
+<script src="lisensi.js"></script></body></html>
