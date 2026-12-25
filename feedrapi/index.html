@@ -547,5 +547,31 @@ footer p{max-width:640px;margin-top:8px}
   });
 })();
 </script>
-<script src="lisensi.js"></script></body>
+<div id="pj-footer-branding" style="text-align:center;padding:14px 16px 84px;font:500 13px system-ui,-apple-system,sans-serif;color:#5b6b82;background:transparent">Dibuat dengan <a href="https://jasa.pintarapp.com/" target="_blank" rel="noopener" style="color:#2563eb;font-weight:700;text-decoration:none">PintarApp Jasa</a> &mdash; template website siap pakai untuk UMKM</div>
+<script>
+/* PintarApp Jasa - Lisensi versi Gratis (inline, satu file).
+   Default tanpa Site ID aktif = Gratis: badge + footer branding + kunci Premium.
+   Aktivasi Premium via admin PintarApp Jasa: https://jasa.pintarapp.com/ */
+window.PJ_LISENSI=window.PJ_LISENSI||{siteId:'PJ-XXXXXX',endpoint:'https://script.google.com/macros/s/AKfycbx3Cqk9qSGRJfr3XDb3FDHwYCoNIGoMD_LIJBxW3JfTpyD-rubq1KsVa1ilfQxFBSj7uA/exec'};
+(function(){var C=window.PJ_LISENSI,T='https://jasa.pintarapp.com/';
+function badge(){if(document.getElementById('pj-badge'))return;var a=document.createElement('a');a.id='pj-badge';a.href=T;a.target='_blank';a.rel='noopener';a.textContent='Dibuat dengan PintarApp Jasa';a.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483000;background:#241b4d;color:#fff;font:600 12px system-ui;padding:8px 12px;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25);max-width:calc(100vw - 96px)';document.body.appendChild(a)}
+function bersih(){var f=document.getElementById('pj-footer-branding');if(f)f.remove();var b=document.getElementById('pj-badge');if(b)b.remove()}
+function popup(){try{var k='pj-popup-'+C.siteId;if(localStorage.getItem(k)===new Date().toISOString().slice(0,10))return;localStorage.setItem(k,new Date().toISOString().slice(0,10))}catch(e){}
+var d=document.createElement('div');d.id='pj-popup';d.innerHTML='<b>Website ini dibuat dengan PintarApp Jasa</b><br><a href="'+T+'" target="_blank" rel="noopener">Lihat template & harga</a> <button type="button">Tutup</button>';
+d.style.cssText='position:fixed;right:12px;bottom:56px;z-index:2147483000;background:#fff;color:#241b4d;font:14px system-ui;padding:14px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:300px';
+d.querySelector('button').onclick=function(){d.remove()};setTimeout(function(){document.body.appendChild(d)},8000);setTimeout(function(){d.remove()},30000)}
+function kunci(){var secs=document.querySelectorAll('section,[data-premium]');secs.forEach(function(s,idx){var h=s.querySelector('h1,h2,h3');var t=(idx>=secs.length-3)||(s.getAttribute('data-premium')!==null)||(h&&/testimoni|tanya jawab|faq|harga paket|dashboard admin|jadwal ppdb/i.test(h.textContent));if(!t||s.dataset.pjLock)return;s.dataset.pjLock=1;s.style.position='relative';
+var o=document.createElement('div');o.className='pj-lock';o.innerHTML='<div><b>Fitur Premium</b><br>Bagian ini terbuka di versi Premium.<br><a href="'+T+'" target="_blank" rel="noopener" style="color:#2563eb">Aktifkan Premium via admin PintarApp Jasa</a></div>';o.style.cssText='position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;background:rgba(255,255,255,.82);backdrop-filter:blur(3px);font:600 15px system-ui;color:#241b4d;padding:20px;line-height:1.6';s.appendChild(o)})}
+function terapkan(s){window.PJ_STATUS=s;document.documentElement.dataset.pjStatus=s;
+if(s==='gratis'||s==='tidak_dikenal'){badge();kunci()}
+else if(s==='aktif'||s==='tenggang'||s==='premium'){bersih()}
+else if(s==='trial'){badge()}
+else{badge();popup();if(s==='domain_tidak_cocok')kunci()}}
+var ov=new URLSearchParams(location.search).get('lisensi');
+if(ov){terapkan(ov);return}
+if(!C.siteId||C.siteId==='PJ-XXXXXX'){terapkan('gratis');return}
+fetch(C.endpoint+'?action=status&site='+encodeURIComponent(C.siteId)+'&host='+encodeURIComponent(location.hostname))
+.then(function(r){return r.json()}).then(function(j){terapkan(j.status||'gratis')}).catch(function(){terapkan('trial')});
+})();
+</script></body>
 </html>
